@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone Duo Screen Size, Resolution and Viewport</title>
+<meta name="description" content="iPhone Duo resolution for both screens, plus Safari page widths and heights open, closed, turned sideways and split.">
+<link rel="canonical" href="https://plainpixels.page/iphone-duo-screen-size.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plain Pixels">
+<meta property="og:title" content="iPhone Duo Screen Size, Resolution and Viewport">
+<meta property="og:description" content="iPhone Duo resolution for both screens, plus Safari page widths and heights open, closed, turned sideways and split.">
+<meta property="og:url" content="https://plainpixels.page/iphone-duo-screen-size.html">
+<meta property="og:image" content="https://plainpixels.page/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">
+    <svg viewBox="0 0 32 26" width="32" height="26" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="23" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect class="pane" x="6" y="10" width="13" height="10" rx="1"/></svg>
+    Plain Pixels
+  </a>
+  <nav aria-label="Main">
+    <a href="/">My screen</a>
+    <a href="/common-resolutions.html">Common sizes</a>
+    <a href="/phone-resolutions.html">Phones</a>
+    <a href="/ppi-calculator.html">PPI</a>
+    <a href="/aspect-ratio-calculator.html">Aspect ratio</a>
+    <a href="/change-resolution.html">Change resolution</a>
+  </nav>
+</header>
+<main class="article">
+<h1>iPhone Duo screen size and viewport</h1>
+<p>The iPhone Duo has two screens, and a web page can be anywhere from 382 to 951 CSS pixels wide on it.</p>
+<h2>Screens</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Inner</th><th scope="col">Outer</th></tr></thead>
+<tbody>
+<tr><th scope="row">Size</th><td>7.6 inch</td><td>5.4 inch</td></tr>
+<tr><th scope="row">Resolution</th><td>1878 × 2670</td><td>1398 × 2034</td></tr>
+<tr><th scope="row">Pixel density</th><td>430 PPI</td><td>460 PPI</td></tr>
+</tbody>
+</table></div>
+<p class="after">From <a href="https://www.apple.com/iphone/compare/">Apple’s specifications</a>, shown as portrait.</p>
+<h2>Safari viewport</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">How it’s held</th><th scope="col">Width</th><th scope="col">Height, toolbars showing</th><th scope="col">Height, toolbars hidden</th></tr></thead>
+<tbody>
+<tr><th scope="row">Closed, portrait</th><td>382</td><td>580</td><td>618</td></tr>
+<tr><th scope="row">Closed, landscape</th><td>594</td><td>368</td><td>406</td></tr>
+<tr><th scope="row">Open, portrait</th><td>669</td><td>867</td><td>902</td></tr>
+<tr><th scope="row">Open, landscape</th><td>951</td><td>585</td><td>620</td></tr>
+<tr><th scope="row">Open, two windows</th><td>385</td><td>571</td><td>609</td></tr>
+</tbody>
+</table></div>
+<p class="after">In CSS pixels, for Safari 27.1 with one tab open on the inner screen. <a href="https://webkit.org/blog/18486/webkit-features-for-safari-27-1/">WebKit published these numbers</a>.</p>
+<h2>Why other sites give different numbers</h2>
+<p>Many divide the resolution by three, which gives 466 × 678 for the outer screen and 626 × 890 for the inner one. That isn’t the space a page gets. Safari keeps room for its own controls, and <a href="https://viewport.al/guides/iphone-duo-viewport-size">the inner screen is reported to draw at 2007 × 2853</a> before being scaled down to fit the panel.</p>
+<p class="after">For the same reason, a browser-based checker, including <a href="/">ours</a>, may show more pixels than the inner screen physically has.</p>
+<h2>What to change on your site</h2>
+<ul>
+<li>Make sure nothing needs more than 382 pixels of width.</li>
+<li>Check the 594 to 669 range, which often falls between phone and tablet layouts.</li>
+<li>Look at tall menus and pop-ups with only 368 pixels of height.</li>
+<li>Open and close the phone halfway through a form. Nothing should reset.</li>
+</ul>
+<p class="after">There’s sample CSS in <a href="/phone-resolutions.html#foldable-layouts">building a site for foldables</a>.</p>
+</main>
+<footer>
+  <p><a href="/iphone-duo-screen-size.html">iPhone Duo screen size</a> <a href="/1080p-vs-1440p-vs-4k.html">1080p vs 1440p vs 4K</a></p>
+  <p>Hosted on <a href="https://tirlen.dev/">Tirlen</a> by <a href="https://github.com/eirenxllc">EirenX</a></p>
+</footer>
+</body>
+</html>

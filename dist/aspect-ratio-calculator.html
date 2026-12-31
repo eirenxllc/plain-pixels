@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aspect Ratio Calculator: Find a Ratio or Resize to Fit</title>
+<meta name="description" content="Find the aspect ratio of any width and height, or work out a new size that keeps the same shape.">
+<link rel="canonical" href="https://plainpixels.page/aspect-ratio-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plain Pixels">
+<meta property="og:title" content="Aspect Ratio Calculator: Find a Ratio or Resize to Fit">
+<meta property="og:description" content="Find the aspect ratio of any width and height, or work out a new size that keeps the same shape.">
+<meta property="og:url" content="https://plainpixels.page/aspect-ratio-calculator.html">
+<meta property="og:image" content="https://plainpixels.page/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/calc.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">
+    <svg viewBox="0 0 32 26" width="32" height="26" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="23" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect class="pane" x="6" y="10" width="13" height="10" rx="1"/></svg>
+    Plain Pixels
+  </a>
+  <nav aria-label="Main">
+    <a href="/">My screen</a>
+    <a href="/common-resolutions.html">Common sizes</a>
+    <a href="/phone-resolutions.html">Phones</a>
+    <a href="/ppi-calculator.html">PPI</a>
+    <a href="/aspect-ratio-calculator.html" aria-current="page">Aspect ratio</a>
+    <a href="/change-resolution.html">Change resolution</a>
+  </nav>
+</header>
+<main class="article">
+<h1>Aspect ratio calculator</h1>
+<p>Enter a size to get its ratio. Then change either side of the new size and the other follows.</p>
+<form id="form">
+<div class="fields">
+<label for="w">Width<span class="field"><input id="w" type="number" inputmode="decimal" min="0" step="1" value="1920">px</span></label>
+<label for="h">Height<span class="field"><input id="h" type="number" inputmode="decimal" min="0" step="1" value="1080">px</span></label>
+</div>
+<button type="button" id="mine">Use my resolution</button>
+<dl aria-live="polite">
+<div><dt>Aspect ratio</dt><dd id="exact" class="big">–</dd></div>
+<div><dt>As a decimal</dt><dd id="decimal">–</dd></div>
+</dl>
+<h2>Resize without stretching</h2>
+<div class="fields">
+<label for="nw">New width<span class="field"><input id="nw" type="number" inputmode="decimal" min="0" step="1" value="1280">px</span></label>
+<label for="nh">New height<span class="field"><input id="nh" type="number" inputmode="decimal" min="0" step="1" value="">px</span></label>
+</div>
+</form>
+<p>Results are rounded to whole pixels.</p>
+<h2>Common aspect ratios</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Ratio</th><th scope="col">Example</th><th scope="col">Where you’ll see it</th></tr></thead>
+<tbody>
+<tr><th scope="row">16:9</th><td>1920 × 1080</td><td>Most monitors, TVs and online video</td></tr>
+<tr><th scope="row">16:10</th><td>2560 × 1600</td><td>Many laptops</td></tr>
+<tr><th scope="row">3:2</th><td>2160 × 1440</td><td>Some laptops, and photos from many cameras</td></tr>
+<tr><th scope="row">4:3</th><td>1024 × 768</td><td>Older monitors and some tablets</td></tr>
+<tr><th scope="row">21:9</th><td>3440 × 1440</td><td>Ultrawide monitors (approximate)</td></tr>
+<tr><th scope="row">32:9</th><td>5120 × 1440</td><td>Super-ultrawide monitors</td></tr>
+<tr><th scope="row">9:16</th><td>1080 × 1920</td><td>Vertical phone video</td></tr>
+<tr><th scope="row">1:1</th><td>1080 × 1080</td><td>Square images</td></tr>
+</tbody>
+</table></div>
+<h2>Why isn’t my ratio a familiar one?</h2>
+<p>Some names are rounded. A 3440 × 1440 ultrawide is sold as 21:9 but works out to 43:18, and 1366 × 768 is only close to 16:9.</p>
+</main>
+<footer>
+  <p><a href="/iphone-duo-screen-size.html">iPhone Duo screen size</a> <a href="/1080p-vs-1440p-vs-4k.html">1080p vs 1440p vs 4K</a></p>
+  <p>Hosted on <a href="https://tirlen.dev/">Tirlen</a> by <a href="https://github.com/eirenxllc">EirenX</a></p>
+</footer>
+</body>
+</html>

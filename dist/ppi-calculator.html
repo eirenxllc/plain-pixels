@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPI Calculator: Find Your Screen’s Pixel Density</title>
+<meta name="description" content="Enter a resolution and screen size to get pixels per inch, dot pitch and physical screen dimensions.">
+<link rel="canonical" href="https://plainpixels.page/ppi-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plain Pixels">
+<meta property="og:title" content="PPI Calculator: Find Your Screen’s Pixel Density">
+<meta property="og:description" content="Enter a resolution and screen size to get pixels per inch, dot pitch and physical screen dimensions.">
+<meta property="og:url" content="https://plainpixels.page/ppi-calculator.html">
+<meta property="og:image" content="https://plainpixels.page/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/calc.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">
+    <svg viewBox="0 0 32 26" width="32" height="26" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="23" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect class="pane" x="6" y="10" width="13" height="10" rx="1"/></svg>
+    Plain Pixels
+  </a>
+  <nav aria-label="Main">
+    <a href="/">My screen</a>
+    <a href="/common-resolutions.html">Common sizes</a>
+    <a href="/phone-resolutions.html">Phones</a>
+    <a href="/ppi-calculator.html" aria-current="page">PPI</a>
+    <a href="/aspect-ratio-calculator.html">Aspect ratio</a>
+    <a href="/change-resolution.html">Change resolution</a>
+  </nav>
+</header>
+<main class="article">
+<h1>PPI calculator</h1>
+<p>Pixels per inch shows how tightly packed a screen’s pixels are. Higher means sharper.</p>
+<form id="form">
+<div class="fields">
+<label for="w">Width<span class="field"><input id="w" type="number" inputmode="decimal" min="0" step="1" value="2560">px</span></label>
+<label for="h">Height<span class="field"><input id="h" type="number" inputmode="decimal" min="0" step="1" value="1440">px</span></label>
+<label for="d">Screen size, corner to corner<span class="field"><input id="d" type="number" inputmode="decimal" min="0" step="0.1" value="27">in</span></label>
+</div>
+<button type="button" id="mine">Use my resolution</button>
+</form>
+<dl aria-live="polite">
+<div><dt>Pixel density</dt><dd id="ppi" class="big">–</dd></div>
+<div><dt>Dot pitch</dt><dd id="pitch">–</dd></div>
+<div><dt>Screen area</dt><dd id="area">–</dd></div>
+<div><dt>Total pixels</dt><dd id="total">–</dd></div>
+</dl>
+<p class="after">Browsers can’t see a screen’s physical size, so you need to enter that yourself. Look for it in the model name or measure from corner to corner, leaving out the frame.</p>
+<h2>PPI for common monitors</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Size</th><th scope="col">1080p</th><th scope="col">1440p</th><th scope="col">4K</th></tr></thead>
+<tbody>
+<tr><th scope="row">24 inch</th><td>92 PPI</td><td>122 PPI</td><td>184 PPI</td></tr>
+<tr><th scope="row">27 inch</th><td>82 PPI</td><td>109 PPI</td><td>163 PPI</td></tr>
+<tr><th scope="row">32 inch</th><td>69 PPI</td><td>92 PPI</td><td>138 PPI</td></tr>
+</tbody>
+</table></div>
+<h2>What’s a good PPI?</h2>
+<p>It depends on how close you sit. Around 90 to 110 PPI is typical for a desktop monitor at normal text size. Above about 140, most people turn on display scaling to keep text readable. Phones go past 400 because you hold them much closer.</p>
+<h2>The formula</h2>
+<p>PPI = √(width² + height²) ÷ screen size in inches. For a 27-inch 2560 × 1440 monitor, that’s about 2937 ÷ 27, or 109.</p>
+<p class="after">Choosing a monitor? See <a href="/1080p-vs-1440p-vs-4k.html">1080p vs 1440p vs 4K</a>.</p>
+</main>
+<footer>
+  <p><a href="/iphone-duo-screen-size.html">iPhone Duo screen size</a> <a href="/1080p-vs-1440p-vs-4k.html">1080p vs 1440p vs 4K</a></p>
+  <p>Hosted on <a href="https://tirlen.dev/">Tirlen</a> by <a href="https://github.com/eirenxllc">EirenX</a></p>
+</footer>
+</body>
+</html>
