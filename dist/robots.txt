@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://a-ad06cbfce625cd3769b113d5e0ef71fe.tirlen.app/sitemap.xml
+Sitemap: https://plainpixels.page/sitemap.xml

@@ -2,7 +2,7 @@
 
 Shows your screen resolution, browser window size and pixel ratio. Also has reference pages for common monitor and phone sizes, including foldables.
 
-Live site: https://a-ad06cbfce625cd3769b113d5e0ef71fe.tirlen.app/
+Live site: https://plainpixels.page/
 
 It's plain HTML, CSS and JavaScript with no build step. Everything served is in `dist`.
 
