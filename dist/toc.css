@@ -1,0 +1,41 @@
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.article h2, .article h3 { scroll-margin-top: 1.5rem; }
+
+.toc { margin: var(--m, 1rem) 0 0; font-size: .9rem; }
+.toc p { color: var(--soft); font-weight: 600; }
+.article .toc ul { padding: 0; list-style: none; }
+.article .toc li { margin: 0; }
+.toc a { display: block; padding: .25rem 0; line-height: 1.35; text-underline-offset: .25em; }
+
+/* Small windows: the main sections in a bar that stays at the top. */
+@media (max-width: 61.99rem) {
+  .article h2, .article h3 { scroll-margin-top: calc(var(--toc-height, 4rem) + 1rem); }
+  /* The bar uses the full width; the text keeps its line length. */
+  .article.has-toc { max-width: none; }
+  .article.has-toc > :not(.toc) { max-width: 44rem; }
+  .toc {
+    position: sticky; top: 0; z-index: 1; background: var(--bar);
+    /* Stretches the bar to the window edges. */
+    box-shadow: 0 0 0 100vmax var(--bar); clip-path: inset(0 -100vmax);
+  }
+  .toc p, .toc ul ul { display: none; }
+  .article .toc-body > ul { padding: .3rem 0; }
+  .toc-body > ul { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+  .toc a { padding: .25rem 0; border-bottom: 2px solid transparent; color: var(--soft); text-decoration: none; white-space: nowrap; }
+  .toc a:hover { color: var(--ink); }
+  .toc a.within { border-bottom-color: var(--accent); color: var(--accent); }
+}
+
+@media (min-width: 62rem) {
+  .article.has-toc { position: relative; max-width: none; padding-right: 15.5rem; }
+  /* As tall as the article, so the menu inside can stick while it scrolls. */
+  .toc { position: absolute; top: var(--page, 2.5rem); right: 0; bottom: 2rem; width: 13rem; margin: 0; }
+  .toc-body { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; }
+  .toc p { margin-bottom: .5rem; }
+  .toc-body > ul { border-left: 1px solid var(--line); }
+  .toc a { padding-left: 1rem; border-left: 2px solid transparent; color: var(--soft); text-decoration: none; }
+  .toc ul ul a { padding-left: 1.9rem; }
+  .toc a:hover { color: var(--ink); }
+  .toc a[aria-current] { border-left-color: var(--accent); color: var(--accent); }
+}

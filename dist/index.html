@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Is My Screen Resolution? | Plain Pixels</title>
-<meta name="description" content="See your screen resolution, browser window size, pixel ratio and aspect ratio.">
+<meta name="description" content="See your screen resolution, refresh rate, browser window size, pixel ratio and aspect ratio.">
 <link rel="canonical" href="https://plainpixels.page/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Plain Pixels">
 <meta property="og:title" content="What Is My Screen Resolution? | Plain Pixels">
-<meta property="og:description" content="See your screen resolution, browser window size, pixel ratio and aspect ratio.">
+<meta property="og:description" content="See your screen resolution, refresh rate, browser window size, pixel ratio and aspect ratio.">
 <meta property="og:url" content="https://plainpixels.page/">
 <meta property="og:image" content="https://plainpixels.page/social.png">
 <meta property="og:image:width" content="1200">
@@ -26,15 +26,15 @@
 <header>
   <a class="brand" href="/">
     <svg viewBox="0 0 32 26" width="32" height="26" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="23" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect class="pane" x="6" y="10" width="13" height="10" rx="1"/></svg>
-    Plain Pixels
+    <span class="brand-name">Plain Pixels</span>
   </a>
   <nav aria-label="Main">
-    <a href="/" aria-current="page">My screen</a>
-    <a href="/common-resolutions.html">Common sizes</a>
+    <a href="/" aria-current="page"><span class="long">My </span>screen</a>
+    <a href="/common-resolutions.html"><span class="long">Common </span>sizes</a>
     <a href="/phone-resolutions.html">Phones</a>
     <a href="/ppi-calculator.html">PPI</a>
-    <a href="/aspect-ratio-calculator.html">Aspect ratio</a>
-    <a href="/change-resolution.html">Change resolution</a>
+    <a href="/aspect-ratio-calculator.html"><span class="long">Aspect </span>ratio</a>
+    <a href="/change-resolution.html">Change<span class="long"> resolution</span></a>
   </nav>
 </header>
 <main>
@@ -61,6 +61,7 @@
     <div><dt>Screen in CSS pixels</dt><dd id="css">–</dd></div>
     <div><dt>Available screen area</dt><dd id="available">–</dd></div>
     <div><dt>Device pixel ratio</dt><dd id="ratio">–</dd></div>
+    <div id="rate-row"><dt>Refresh rate</dt><dd id="rate">–</dd></div>
     <div><dt>Aspect ratio</dt><dd id="aspect">–</dd></div>
     <div><dt>Orientation</dt><dd id="orientation">–</dd></div>
     <div><dt>Color depth</dt><dd id="depth">–</dd></div>
@@ -76,6 +77,8 @@
     <p>The part of the browser window that shows the page, without tabs or toolbars.</p>
     <h3>Device pixel ratio</h3>
     <p>How many screen pixels are used for each CSS pixel, in each direction. At 2×, a 100-pixel-wide image covers 200 screen pixels.</p>
+    <h3>Refresh rate</h3>
+    <p>How many times a second your screen can redraw, which is the most frames per second (FPS) you can see. It’s timed in your browser, so battery saver or a busy computer can lower it.</p>
   </section>
   <noscript><p>This page needs JavaScript to read your screen size.</p></noscript>
 </main>

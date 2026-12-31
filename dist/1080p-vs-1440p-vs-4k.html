@@ -19,26 +19,40 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/toc.css">
+<script src="/toc.js" defer></script>
 </head>
 <body>
 <header>
   <a class="brand" href="/">
     <svg viewBox="0 0 32 26" width="32" height="26" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="23" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect class="pane" x="6" y="10" width="13" height="10" rx="1"/></svg>
-    Plain Pixels
+    <span class="brand-name">Plain Pixels</span>
   </a>
   <nav aria-label="Main">
-    <a href="/">My screen</a>
-    <a href="/common-resolutions.html">Common sizes</a>
+    <a href="/"><span class="long">My </span>screen</a>
+    <a href="/common-resolutions.html"><span class="long">Common </span>sizes</a>
     <a href="/phone-resolutions.html">Phones</a>
     <a href="/ppi-calculator.html">PPI</a>
-    <a href="/aspect-ratio-calculator.html">Aspect ratio</a>
-    <a href="/change-resolution.html">Change resolution</a>
+    <a href="/aspect-ratio-calculator.html"><span class="long">Aspect </span>ratio</a>
+    <a href="/change-resolution.html">Change<span class="long"> resolution</span></a>
   </nav>
 </header>
-<main class="article">
+<main class="article has-toc">
 <h1>1080p vs 1440p vs 4K</h1>
 <p>Pick the monitor size first. The same resolution looks sharp at 24 inches and coarse at 32.</p>
-<h2>Quick picks</h2>
+<div class="toc" role="navigation" aria-label="On this page">
+  <div class="toc-body">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#quick-picks">Quick picks</a></li>
+      <li><a href="#sharpness-by-size">Sharpness</a></li>
+      <li><a href="#does-4k-give-you-more-room">Screen space</a></li>
+      <li><a href="#what-it-costs-in-games">Games</a></li>
+      <li><a href="#before-you-buy">Before you buy</a></li>
+    </ul>
+  </div>
+</div>
+<h2 id="quick-picks">Quick picks</h2>
 <div class="scroll"><table>
 <thead><tr><th scope="col">Monitor size</th><th scope="col">Good choice</th><th scope="col">Why</th></tr></thead>
 <tbody>
@@ -48,7 +62,7 @@
 <tr><th scope="row">32 inch</th><td>4K</td><td>1440p here is no denser than 1080p at 24 inches</td></tr>
 </tbody>
 </table></div>
-<h2>Sharpness by size</h2>
+<h2 id="sharpness-by-size">Sharpness by size</h2>
 <div class="scroll"><table>
 <thead><tr><th scope="col">Size</th><th scope="col">1080p</th><th scope="col">1440p</th><th scope="col">4K</th></tr></thead>
 <tbody>
@@ -58,9 +72,9 @@
 </tbody>
 </table></div>
 <p class="after">For any other size, use the <a href="/ppi-calculator.html">PPI calculator</a>.</p>
-<h2>Does 4K give you more room?</h2>
+<h2 id="does-4k-give-you-more-room">Does 4K give you more room?</h2>
 <p>Only if you can read it unscaled. At 150% scaling, a 4K screen fits the same amount as 1440p, just with sharper text. At 200% it fits the same as 1080p.</p>
-<h2>What it costs in games</h2>
+<h2 id="what-it-costs-in-games">What it costs in games</h2>
 <div class="scroll"><table>
 <thead><tr><th scope="col">Resolution</th><th scope="col">Pixels per frame</th><th scope="col">Compared with 1080p</th></tr></thead>
 <tbody>
@@ -70,7 +84,7 @@
 </tbody>
 </table></div>
 <p class="after">More pixels usually mean fewer frames per second on the same graphics card. If you play fast games on a mid-range card, 1440p is often the better balance.</p>
-<h2>Before you buy</h2>
+<h2 id="before-you-buy">Before you buy</h2>
 <ul>
 <li>Check that your computer’s port and cable support the resolution at the refresh rate you want.</li>
 <li>Sitting further away makes a lower density less noticeable.</li>

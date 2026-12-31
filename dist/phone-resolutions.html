@@ -19,68 +19,90 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/toc.css">
+<script src="/toc.js" defer></script>
 </head>
 <body>
 <header>
   <a class="brand" href="/">
     <svg viewBox="0 0 32 26" width="32" height="26" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="23" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect class="pane" x="6" y="10" width="13" height="10" rx="1"/></svg>
-    Plain Pixels
+    <span class="brand-name">Plain Pixels</span>
   </a>
   <nav aria-label="Main">
-    <a href="/">My screen</a>
-    <a href="/common-resolutions.html">Common sizes</a>
+    <a href="/"><span class="long">My </span>screen</a>
+    <a href="/common-resolutions.html"><span class="long">Common </span>sizes</a>
     <a href="/phone-resolutions.html" aria-current="page">Phones</a>
     <a href="/ppi-calculator.html">PPI</a>
-    <a href="/aspect-ratio-calculator.html">Aspect ratio</a>
-    <a href="/change-resolution.html">Change resolution</a>
+    <a href="/aspect-ratio-calculator.html"><span class="long">Aspect </span>ratio</a>
+    <a href="/change-resolution.html">Change<span class="long"> resolution</span></a>
   </nav>
 </header>
-<main class="article">
+<main class="article has-toc">
 <h1>Phone screen resolutions</h1>
 <p>Sizes are width × height in portrait. <a href="/">Open the checker on your phone</a> to see what its browser reports.</p>
-<h2>Foldables</h2>
+<div class="toc" role="navigation" aria-label="On this page">
+  <div class="toc-body">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#foldables">Foldables</a></li>
+      <li><a href="#iphone">iPhone</a></li>
+      <li><a href="#galaxy-and-pixel">Galaxy and Pixel</a></li>
+      <li><a href="#how-wide-is-a-page-on-the-iphone-duo">iPhone Duo widths</a></li>
+      <li><a href="#foldable-layouts">Building for foldables</a>
+        <ul>
+          <li><a href="#dont-target-the-device">Don’t target the device</a></li>
+          <li><a href="#expect-the-size-to-change-mid-visit">Expect the size to change mid-visit</a></li>
+          <li><a href="#check-short-screens-too">Check short screens too</a></li>
+          <li><a href="#keep-buttons-off-the-crease">Keep buttons off the crease</a></li>
+          <li><a href="#test-these-widths">Test these widths</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+<h2 id="foldables">Foldables</h2>
 <p>Each foldable has two screens with different shapes.</p>
 <div class="scroll"><table>
 <thead><tr><th scope="col">Phone</th><th scope="col">Inner screen</th><th scope="col">Outer screen</th></tr></thead>
 <tbody>
-<tr><th scope="row">iPhone Duo</th><td>1878 × 2670</td><td>1398 × 2034</td></tr>
-<tr><th scope="row">Galaxy Z Fold8 Ultra</th><td>2256 × 2504</td><td>1080 × 2520</td></tr>
-<tr><th scope="row">Galaxy Z Fold8</th><td>1848 × 2448</td><td>1248 × 1972</td></tr>
-<tr><th scope="row">Galaxy Z Flip8</th><td>1080 × 2520</td><td>948 × 1048</td></tr>
-<tr><th scope="row">Pixel 11 Pro Fold</th><td>2076 × 2152</td><td>1080 × 2342</td></tr>
+<tr><th scope="row">iPhone Duo</th><td>1878&nbsp;×&nbsp;2670</td><td>1398&nbsp;×&nbsp;2034</td></tr>
+<tr><th scope="row">Galaxy Z Fold8 Ultra</th><td>2256&nbsp;×&nbsp;2504</td><td>1080&nbsp;×&nbsp;2520</td></tr>
+<tr><th scope="row">Galaxy Z Fold8</th><td>1848&nbsp;×&nbsp;2448</td><td>1248&nbsp;×&nbsp;1972</td></tr>
+<tr><th scope="row">Galaxy Z Flip8</th><td>1080&nbsp;×&nbsp;2520</td><td>948&nbsp;×&nbsp;1048</td></tr>
+<tr><th scope="row">Pixel 11 Pro Fold</th><td>2076&nbsp;×&nbsp;2152</td><td>1080&nbsp;×&nbsp;2342</td></tr>
 </tbody>
 </table></div>
-<h2>iPhone</h2>
+<h2 id="iphone">iPhone</h2>
 <p>These all have a 3× pixel ratio. CSS size is the whole screen; Safari’s toolbars take some of the height.</p>
 <div class="scroll"><table>
 <thead><tr><th scope="col">Phone</th><th scope="col">Resolution</th><th scope="col">CSS size</th></tr></thead>
 <tbody>
-<tr><th scope="row">iPhone 18 Pro Max</th><td>1320 × 2868</td><td>440 × 956</td></tr>
-<tr><th scope="row">iPhone 18 Pro</th><td>1206 × 2622</td><td>402 × 874</td></tr>
-<tr><th scope="row">iPhone 17 Pro Max</th><td>1320 × 2868</td><td>440 × 956</td></tr>
-<tr><th scope="row">iPhone 17 Pro</th><td>1206 × 2622</td><td>402 × 874</td></tr>
-<tr><th scope="row">iPhone 17</th><td>1206 × 2622</td><td>402 × 874</td></tr>
-<tr><th scope="row">iPhone 17e</th><td>1170 × 2532</td><td>390 × 844</td></tr>
-<tr><th scope="row">iPhone Air</th><td>1260 × 2736</td><td>420 × 912</td></tr>
-<tr><th scope="row">iPhone 16 Pro Max</th><td>1320 × 2868</td><td>440 × 956</td></tr>
-<tr><th scope="row">iPhone 16 Pro</th><td>1206 × 2622</td><td>402 × 874</td></tr>
-<tr><th scope="row">iPhone 16 Plus</th><td>1290 × 2796</td><td>430 × 932</td></tr>
-<tr><th scope="row">iPhone 16</th><td>1179 × 2556</td><td>393 × 852</td></tr>
-<tr><th scope="row">iPhone 16e</th><td>1170 × 2532</td><td>390 × 844</td></tr>
+<tr><th scope="row">iPhone 18 Pro Max</th><td>1320&nbsp;×&nbsp;2868</td><td>440&nbsp;×&nbsp;956</td></tr>
+<tr><th scope="row">iPhone 18 Pro</th><td>1206&nbsp;×&nbsp;2622</td><td>402&nbsp;×&nbsp;874</td></tr>
+<tr><th scope="row">iPhone 17 Pro Max</th><td>1320&nbsp;×&nbsp;2868</td><td>440&nbsp;×&nbsp;956</td></tr>
+<tr><th scope="row">iPhone 17 Pro</th><td>1206&nbsp;×&nbsp;2622</td><td>402&nbsp;×&nbsp;874</td></tr>
+<tr><th scope="row">iPhone 17</th><td>1206&nbsp;×&nbsp;2622</td><td>402&nbsp;×&nbsp;874</td></tr>
+<tr><th scope="row">iPhone 17e</th><td>1170&nbsp;×&nbsp;2532</td><td>390&nbsp;×&nbsp;844</td></tr>
+<tr><th scope="row">iPhone Air</th><td>1260&nbsp;×&nbsp;2736</td><td>420&nbsp;×&nbsp;912</td></tr>
+<tr><th scope="row">iPhone 16 Pro Max</th><td>1320&nbsp;×&nbsp;2868</td><td>440&nbsp;×&nbsp;956</td></tr>
+<tr><th scope="row">iPhone 16 Pro</th><td>1206&nbsp;×&nbsp;2622</td><td>402&nbsp;×&nbsp;874</td></tr>
+<tr><th scope="row">iPhone 16 Plus</th><td>1290&nbsp;×&nbsp;2796</td><td>430&nbsp;×&nbsp;932</td></tr>
+<tr><th scope="row">iPhone 16</th><td>1179&nbsp;×&nbsp;2556</td><td>393&nbsp;×&nbsp;852</td></tr>
+<tr><th scope="row">iPhone 16e</th><td>1170&nbsp;×&nbsp;2532</td><td>390&nbsp;×&nbsp;844</td></tr>
 </tbody>
 </table></div>
-<h2>Galaxy and Pixel</h2>
+<h2 id="galaxy-and-pixel">Galaxy and Pixel</h2>
 <div class="scroll"><table>
 <thead><tr><th scope="col">Phone</th><th scope="col">Resolution</th></tr></thead>
 <tbody>
-<tr><th scope="row">Galaxy S26 Ultra</th><td>1440 × 3120</td></tr>
-<tr><th scope="row">Pixel 11 Pro XL</th><td>1344 × 2992</td></tr>
-<tr><th scope="row">Pixel 11 Pro</th><td>1280 × 2856</td></tr>
-<tr><th scope="row">Pixel 11</th><td>1080 × 2424</td></tr>
+<tr><th scope="row">Galaxy S26 Ultra</th><td>1440&nbsp;×&nbsp;3120</td></tr>
+<tr><th scope="row">Pixel 11 Pro XL</th><td>1344&nbsp;×&nbsp;2992</td></tr>
+<tr><th scope="row">Pixel 11 Pro</th><td>1280&nbsp;×&nbsp;2856</td></tr>
+<tr><th scope="row">Pixel 11</th><td>1080&nbsp;×&nbsp;2424</td></tr>
 </tbody>
 </table></div>
 <p class="after">There’s no CSS size here because Android lets people change it with the display size setting.</p>
-<h2>How wide is a page on the iPhone Duo?</h2>
+<h2 id="how-wide-is-a-page-on-the-iphone-duo">How wide is a page on the iPhone Duo?</h2>
 <p>It depends on the screen, the orientation and whether two windows are open. These are the Safari 27.1 widths <a href="https://webkit.org/blog/18486/webkit-features-for-safari-27-1/">published by WebKit</a>.</p>
 <div class="scroll"><table>
 <thead><tr><th scope="col">Screen</th><th scope="col">Width in CSS pixels</th></tr></thead>
@@ -94,7 +116,7 @@
 </table></div>
 <p class="after">See <a href="/iphone-duo-screen-size.html">iPhone Duo screen size and viewport</a> for heights too.</p>
 <h2 id="foldable-layouts">Building a site for foldables</h2>
-<h3>Don’t target the device</h3>
+<h3 id="dont-target-the-device">Don’t target the device</h3>
 <p>The same phone can be 382 or 951 pixels wide a second later. Let the layout respond to the space it has:</p>
 <pre><code>.cards {
   display: grid;
@@ -102,11 +124,11 @@
   grid-template-columns:
     repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 }</code></pre>
-<h3>Expect the size to change mid-visit</h3>
+<h3 id="expect-the-size-to-change-mid-visit">Expect the size to change mid-visit</h3>
 <p>Opening the phone resizes the page. Keep form entries, scroll position and video playback intact when that happens, and don’t measure the window only once at load.</p>
-<h3>Check short screens too</h3>
+<h3 id="check-short-screens-too">Check short screens too</h3>
 <p>The Duo’s outer screen in landscape can leave just 368 pixels of height. Sticky headers and tall pop-ups can fill that. Use <code>dvh</code> instead of <code>vh</code> for full-height sections, and let pop-ups scroll.</p>
-<h3>Keep buttons off the crease</h3>
+<h3 id="keep-buttons-off-the-crease">Keep buttons off the crease</h3>
 <p>Where the browser reports two side-by-side segments, you can put a column on each:</p>
 <pre><code>@media (horizontal-viewport-segments: 2) {
   .split {
@@ -121,7 +143,7 @@
   }
 }</code></pre>
 <p class="after">This assumes <code>.split</code> spans the full window. It works in Chrome and Edge 138 and later. In Safari 27.1 it’s behind a feature flag, and Firefox doesn’t support it, so the page still has to work without it.</p>
-<h3>Test these widths</h3>
+<h3 id="test-these-widths">Test these widths</h3>
 <p>Try 320, 382, 594, 669 and 951 pixels, then drag the window slowly between them. Most problems show up between the sizes you planned for.</p>
 </main>
 <footer>

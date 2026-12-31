@@ -19,36 +19,49 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/toc.css">
+<script src="/toc.js" defer></script>
 </head>
 <body>
 <header>
   <a class="brand" href="/">
     <svg viewBox="0 0 32 26" width="32" height="26" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="23" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect class="pane" x="6" y="10" width="13" height="10" rx="1"/></svg>
-    Plain Pixels
+    <span class="brand-name">Plain Pixels</span>
   </a>
   <nav aria-label="Main">
-    <a href="/">My screen</a>
-    <a href="/common-resolutions.html">Common sizes</a>
+    <a href="/"><span class="long">My </span>screen</a>
+    <a href="/common-resolutions.html"><span class="long">Common </span>sizes</a>
     <a href="/phone-resolutions.html">Phones</a>
     <a href="/ppi-calculator.html">PPI</a>
-    <a href="/aspect-ratio-calculator.html">Aspect ratio</a>
-    <a href="/change-resolution.html">Change resolution</a>
+    <a href="/aspect-ratio-calculator.html"><span class="long">Aspect </span>ratio</a>
+    <a href="/change-resolution.html">Change<span class="long"> resolution</span></a>
   </nav>
 </header>
-<main class="article">
+<main class="article has-toc">
 <h1>iPhone Duo screen size and viewport</h1>
 <p>The iPhone Duo has two screens, and a web page can be anywhere from 382 to 951 CSS pixels wide on it.</p>
-<h2>Screens</h2>
+<div class="toc" role="navigation" aria-label="On this page">
+  <div class="toc-body">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#screens">Screens</a></li>
+      <li><a href="#safari-viewport">Safari viewport</a></li>
+      <li><a href="#why-other-sites-give-different-numbers">Other numbers</a></li>
+      <li><a href="#what-to-change-on-your-site">What to change</a></li>
+    </ul>
+  </div>
+</div>
+<h2 id="screens">Screens</h2>
 <div class="scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col">Inner</th><th scope="col">Outer</th></tr></thead>
 <tbody>
 <tr><th scope="row">Size</th><td>7.6 inch</td><td>5.4 inch</td></tr>
-<tr><th scope="row">Resolution</th><td>1878 × 2670</td><td>1398 × 2034</td></tr>
+<tr><th scope="row">Resolution</th><td>1878&nbsp;×&nbsp;2670</td><td>1398&nbsp;×&nbsp;2034</td></tr>
 <tr><th scope="row">Pixel density</th><td>430 PPI</td><td>460 PPI</td></tr>
 </tbody>
 </table></div>
 <p class="after">From <a href="https://www.apple.com/iphone/compare/">Apple’s specifications</a>, shown as portrait.</p>
-<h2>Safari viewport</h2>
+<h2 id="safari-viewport">Safari viewport</h2>
 <div class="scroll"><table>
 <thead><tr><th scope="col">How it’s held</th><th scope="col">Width</th><th scope="col">Height, toolbars showing</th><th scope="col">Height, toolbars hidden</th></tr></thead>
 <tbody>
@@ -60,10 +73,10 @@
 </tbody>
 </table></div>
 <p class="after">In CSS pixels, for Safari 27.1 with one tab open on the inner screen. <a href="https://webkit.org/blog/18486/webkit-features-for-safari-27-1/">WebKit published these numbers</a>.</p>
-<h2>Why other sites give different numbers</h2>
+<h2 id="why-other-sites-give-different-numbers">Why other sites give different numbers</h2>
 <p>Many divide the resolution by three, which gives 466 × 678 for the outer screen and 626 × 890 for the inner one. That isn’t the space a page gets. Safari keeps room for its own controls, and <a href="https://viewport.al/guides/iphone-duo-viewport-size">the inner screen is reported to draw at 2007 × 2853</a> before being scaled down to fit the panel.</p>
 <p class="after">For the same reason, a browser-based checker, including <a href="/">ours</a>, may show more pixels than the inner screen physically has.</p>
-<h2>What to change on your site</h2>
+<h2 id="what-to-change-on-your-site">What to change on your site</h2>
 <ul>
 <li>Make sure nothing needs more than 382 pixels of width.</li>
 <li>Check the 594 to 669 range, which often falls between phone and tablet layouts.</li>

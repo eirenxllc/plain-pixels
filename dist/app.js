@@ -30,22 +30,65 @@ function resolution({ width, height, dpr }) {
 
 const FIELDS = ['width', 'height', 'dpr', 'viewWidth', 'viewHeight', 'availWidth', 'availHeight', 'depth'];
 
+// Browsers don't report the refresh rate, so it is worked out from the time between redraws.
+const RATES = [24, 30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 170, 175, 180, 200, 240, 280, 300, 360, 480, 500];
+let hz = null;
+let run = 0;
+
+function rateFrom(times) {
+  const gaps = times.slice(1).map((time, i) => time - times[i]);
+  const middle = [...gaps].sort((a, b) => a - b)[gaps.length >> 1];
+  const steady = gaps.filter((gap) => gap > middle * 0.5 && gap < middle * 1.5);
+  const usual = steady.reduce((sum, gap) => sum + gap, 0) / steady.length;
+  // A longer gap means skipped frames, so count how many fit. Long pauses are ignored.
+  const usable = gaps.filter((gap) => gap < usual * 4.5);
+  const frames = usable.reduce((sum, gap) => sum + Math.round(gap / usual), 0);
+  const rate = (1000 * frames) / usable.reduce((sum, gap) => sum + gap, 0);
+  const nearest = RATES.reduce((a, b) => (Math.abs(b - rate) < Math.abs(a - rate) ? b : a));
+  return Math.abs(nearest - rate) / nearest < 0.015 ? nearest : Math.round(rate);
+}
+
+// Takes about a second, then stops so it doesn't use battery.
+function measureRate() {
+  const id = ++run;
+  let skip = 10;
+  let times = [];
+  const frame = (time) => {
+    if (id !== run) return;
+    if (skip > 0) skip -= 1;
+    else times.push(time);
+    if (times.length > 1 && time - times[0] > 1000) {
+      if (times.length > 20) {
+        hz = rateFrom(times);
+        update();
+        return;
+      }
+      times = [];
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
 function readScreen() {
   return {
     width: screen.width, height: screen.height, dpr: Number((devicePixelRatio || 1).toFixed(4)),
     viewWidth: innerWidth, viewHeight: innerHeight,
-    availWidth: screen.availWidth, availHeight: screen.availHeight, depth: screen.colorDepth,
+    availWidth: screen.availWidth, availHeight: screen.availHeight, depth: screen.colorDepth, hz,
   };
 }
 
 // Shared results live after the # so they are never sent to the server.
 function readShared() {
   const values = (location.hash.match(/^#s=([\d.,]{1,80})$/)?.[1] ?? '').split(',').map(Number);
-  if (values.length !== FIELDS.length || !values.every((n) => n > 0 && n < 100000)) return null;
-  return Object.fromEntries(FIELDS.map((field, i) => [field, values[i]]));
+  // The refresh rate comes last and may be missing.
+  const complete = values.length === FIELDS.length || values.length === FIELDS.length + 1;
+  if (!complete || !values.every((n) => n > 0 && n < 100000)) return null;
+  return { ...Object.fromEntries(FIELDS.map((field, i) => [field, values[i]])), hz: values[FIELDS.length] ?? null };
 }
 
 let shared = null;
+let lastScreen = '';
 
 function drawWindow({ width, height }) {
   const frame = $('screen').style;
@@ -84,7 +127,19 @@ function update() {
   $('aspect').textContent = aspectRatio(width, height);
   $('orientation').textContent = width === height ? 'Square' : width > height ? 'Landscape' : 'Portrait';
   $('depth').textContent = `${data.depth}-bit`;
-  if (!shared) drawWindow(data);
+  $('rate').textContent = data.hz ? `${data.hz} Hz` : 'Measuring…';
+  $('rate-row').hidden = Boolean(shared && !data.hz);
+  if (shared) return;
+  drawWindow(data);
+
+  // A different monitor may have a different refresh rate.
+  const current = [width, height, dpr, screen.availLeft, screen.availTop].join();
+  if (current !== lastScreen) {
+    lastScreen = current;
+    hz = null;
+    $('rate').textContent = 'Measuring…';
+    measureRate();
+  }
 }
 
 function load() {
@@ -108,7 +163,7 @@ async function copy(text, done) {
 }
 
 $('copy').addEventListener('click', () => {
-  const rows = [...document.querySelectorAll('dl div')].map((row) =>
+  const rows = [...document.querySelectorAll('dl div')].filter((row) => row.id !== 'rate-row' || (shared ?? { hz }).hz).map((row) =>
     `${row.querySelector('dt').textContent}: ${row.querySelector('dd').textContent}`);
   const name = $('name').textContent;
   copy([`Screen resolution: ${$('resolution').textContent}${name && `, ${name}`}`, ...rows].join('\n'), 'Copied');
@@ -116,7 +171,7 @@ $('copy').addEventListener('click', () => {
 
 $('share').addEventListener('click', () => {
   const data = shared ?? readScreen();
-  copy(`${location.origin}/#s=${FIELDS.map((field) => data[field]).join(',')}`, 'Link copied');
+  copy(`${location.origin}/#s=${[...FIELDS.map((field) => data[field]), ...(data.hz ? [data.hz] : [])].join(',')}`, 'Link copied');
 });
 
 $('mine').addEventListener('click', () => {
@@ -125,6 +180,7 @@ $('mine').addEventListener('click', () => {
 });
 
 addEventListener('hashchange', load);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !shared) measureRate(); });
 addEventListener('resize', update);
 screen.orientation?.addEventListener?.('change', update);
 // No event fires when a window moves, including to another monitor.
