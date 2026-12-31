@@ -1,0 +1,9 @@
+{
+  "name": "plain-pixels",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@tirlen/cli": "^0.2.0"
+  }
+}
